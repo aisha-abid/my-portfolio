@@ -14,6 +14,8 @@ import {
 } from "react-icons/fi";
 
 import nurriddinImage from "../assets/images/projects/nurriddin.png";
+import saharaImage from "../assets/images/projects/sahara.png";
+import apexImage from "../assets/images/projects/apex.png"
 import wallsVerseImage from "../assets/images/projects/wallsverse.png";
 import aivoraSysImage from "../assets/images/projects/aivorasys.png";
 
@@ -32,9 +34,33 @@ const projects = [
     imageBg: "#eec248",
     accent: "#eec248",
   },
-  {
+    {
     id: 2,
     number: "02",
+    title: "Sahara Construction Ltd",
+    category: "Drywall & Construction Website",
+    description:
+      "A professional website for a licensed drywall contractor, presenting services and service areas across British Columbia.",
+    image: saharaImage,
+    link: "https://saharaconstructionltd.ca/", // confirm the final live domain
+    imageBg: "#f3e3c3", // pick a colour from the site's screenshot
+    accent: "#c9892b",
+  },
+  {
+    id: 3,
+    number: "03",
+    title: "Apex Installation Ltd",
+    category: "Insulation & Drywall Website",
+    description:
+      "A clean, trustworthy website for an insulation, drywall and taping company serving residential and commercial clients.",
+    image: apexImage,
+    link: "https://apexinstallationltd.com/", // replace with the real URL
+    imageBg: "#dbe7f5",
+    accent: "#1f5fbf",
+  },
+  {
+    id: 4,
+    number: "04",
     title: "Walls Verse",
     category: "E-commerce Website",
     description:
@@ -45,8 +71,8 @@ const projects = [
     accent: "#1d5452",
   },
   {
-    id: 3,
-    number: "03",
+    id: 5,
+    number: "05",
     title: "AivoraSys",
     category: "Business Website",
     description:

@@ -6,6 +6,8 @@ import {
   FiStar,
 } from "react-icons/fi";
 import nurriddinImg from "../assets/images/clients/nurriddin.png";
+import saharaImg from "../assets/images/clients/sahara.jpeg";
+import apexImg from "../assets/images/clients/apex.png"
 
 /* Shows the photo if `image` exists, otherwise falls back to initials */
 const Avatar = ({ person, className }) => {
@@ -46,6 +48,26 @@ const testimonials = [
   },
   {
     id: 2,
+    name: "Gurtej Dosanjh",
+    role: "Sahara Construction Ltd",
+    initials: "GD",
+    avatar: "#eec248",
+    image: saharaImg,
+    project: "Sahara Construction Ltd",
+    quote:"Great work done by Ayesha . Really good in communication. And the results she provides is way more than I expected."  },
+  {
+    id: 3,
+    name: "Sukhdeep jawandha",
+    role: "Apex Installation Ltd",
+    initials: "SJ",
+    avatar: "#eec248",
+    image: apexImg,
+    project: "Apex Installation Ltd",
+    quote:
+      "Absolutely wonderful service from start to end 🙌..highly recommended to everyone 👍Thankyou for this beautiful work ⭐️",
+  },
+  {
+    id: 4,
     name: "Mr. Rahim",
     role: "AivoraSys",
     initials: "MR",
@@ -54,7 +76,7 @@ const testimonials = [
     quote: "Good work and delivered exactly, what I needed.",
   },
   {
-    id: 3,
+    id: 5,
     name: "Makhtoom",
     role: "Walls Verse",
     initials: "M",
