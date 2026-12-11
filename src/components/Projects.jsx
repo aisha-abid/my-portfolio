@@ -18,6 +18,7 @@ import saharaImage from "../assets/images/projects/sahara.png";
 import apexImage from "../assets/images/projects/apex.png"
 import wallsVerseImage from "../assets/images/projects/wallsverse.png";
 import aivoraSysImage from "../assets/images/projects/aivorasys.png";
+import hkImage from "../assets/images/projects/hk.png"
 
 const SPEED = 40; // pixels per second (kam = slow, zyada = fast)
 
@@ -58,9 +59,21 @@ const projects = [
     imageBg: "#dbe7f5",
     accent: "#1f5fbf",
   },
-  {
+   {
     id: 4,
     number: "04",
+    title: "HK Architect",
+    category: "Architect and Interior Designer",
+    description:
+      "A modern, elegant website for an architecture and interior design studio, showcasing creative projects, innovative designs, and professional architectural solutions.",
+    image: hkImage,
+    link: "https://hkarchitectural.com/", // replace with the real URL
+    imageBg: "#dbe7f5",
+    accent: "#1f5fbf",
+  },
+  {
+    id: 5,
+    number: "05",
     title: "Walls Verse",
     category: "E-commerce Website",
     description:
@@ -71,8 +84,8 @@ const projects = [
     accent: "#1d5452",
   },
   {
-    id: 5,
-    number: "05",
+    id: 6,
+    number: "06",
     title: "AivoraSys",
     category: "Business Website",
     description:

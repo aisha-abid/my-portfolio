@@ -8,6 +8,9 @@ import {
 import nurriddinImg from "../assets/images/clients/nurriddin.png";
 import saharaImg from "../assets/images/clients/sahara.jpeg";
 import apexImg from "../assets/images/clients/apex.png"
+import aivoraImg from "../assets/images/clients/aivora.png"
+import hkImg from "../assets/images/clients/hk.png"
+import wallsverseImg from "../assets/images/clients/wallsverse.jpeg"
 
 /* Shows the photo if `image` exists, otherwise falls back to initials */
 const Avatar = ({ person, className }) => {
@@ -51,7 +54,7 @@ const testimonials = [
     name: "Gurtej Dosanjh",
     role: "Sahara Construction Ltd",
     initials: "GD",
-    avatar: "#eec248",
+    avatar: "#b9ded5",
     image: saharaImg,
     project: "Sahara Construction Ltd",
     quote:"Great work done by Ayesha . Really good in communication. And the results she provides is way more than I expected."  },
@@ -66,21 +69,33 @@ const testimonials = [
     quote:
       "Absolutely wonderful service from start to end 🙌..highly recommended to everyone 👍Thankyou for this beautiful work ⭐️",
   },
-  {
+   {
     id: 4,
+    name: "Mr. Hamza",
+    role: "HK Architect",
+    initials: "MR",
+    avatar: "#f3c5ad",
+    image: hkImg,
+    project: "Architecture Website",
+    quote: "Proud to see our vision come to life online - clean, responsive, and true to HK Architect's identity. Thanks @aestratechsolutions for making it happen.",
+  },
+  {
+    id: 5,
     name: "Mr. Rahim",
     role: "AivoraSys",
     initials: "MR",
     avatar: "#b9ded5",
+    image: aivoraImg,
     project: "Business Website",
     quote: "Good work and delivered exactly, what I needed.",
   },
   {
-    id: 5,
+    id: 6,
     name: "Makhtoom",
     role: "Walls Verse",
     initials: "M",
     avatar: "#f3c5ad",
+    image: wallsverseImg,
     project: "Walls Verse Website",
     quote:
       "Loved the website, it looks so good! You were super cooperative, never pushed or bothered me, and delivered right on my timeline. Thank you!",
