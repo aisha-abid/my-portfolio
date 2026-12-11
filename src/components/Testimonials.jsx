@@ -8,7 +8,7 @@ import {
 import nurriddinImg from "../assets/images/clients/nurriddin.png";
 import saharaImg from "../assets/images/clients/sahara.jpeg";
 import apexImg from "../assets/images/clients/apex.png"
-import aivoraImg from "../assets/images/clients/aivora.png"
+import aivoraImg from "../assets/images/clients/aivora.PNG"
 import hkImg from "../assets/images/clients/hk.png"
 import wallsverseImg from "../assets/images/clients/wallsverse.jpeg"
 
