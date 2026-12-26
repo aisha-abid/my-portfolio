@@ -1,6 +1,7 @@
 import React from "react";
 import { MdEmail } from "react-icons/md";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
+import { GITHUB_URL, LINKEDIN_URL, RESUME_URL } from "../data/site";
 
 const Footer = () => {
   return (
@@ -15,13 +16,15 @@ const Footer = () => {
           <div className="flex gap-3 mt-4">
             <a
               href="mailto:aisha.software.engineer@gmail.com"
+              aria-label="Email"
               className="w-10 h-10 rounded-full flex items-center justify-center bg-[#1d5452] hover:scale-110 transition-transform shadow-md"
             >
               <MdEmail size={20} className="text-white" />
             </a>
 
             <a
-              href="https://www.linkedin.com/in/ayesha-naz"
+              href={LINKEDIN_URL}
+              aria-label="LinkedIn"
               target="_blank"
               rel="noreferrer"
               className="w-10 h-10 rounded-full flex items-center justify-center bg-[#eec248] hover:scale-110 transition-transform shadow-md"
@@ -30,7 +33,8 @@ const Footer = () => {
             </a>
 
             <a
-              href="https://github.com/aisha-abid"
+              href={GITHUB_URL}
+              aria-label="GitHub"
               target="_blank"
               rel="noreferrer"
               className="w-10 h-10 rounded-full flex items-center justify-center bg-[#f16540] hover:scale-110 transition-transform shadow-md"
@@ -43,11 +47,12 @@ const Footer = () => {
         <div className="space-y-3">
           <h2 className="font-semibold text-xl text-[#0b2e41]">Quick Links</h2>
           <div className="flex flex-col gap-2 text-sm">
-            <a href="#home" className="hover:text-[#1d5452] cursor-pointer">Home</a>
-            <a href="#about" className="hover:text-[#1d5452] cursor-pointer">About</a>
-            <a href="#skills" className="hover:text-[#1d5452] cursor-pointer">Skills</a>
-            <a href="#services" className="hover:text-[#1d5452] cursor-pointer">Services</a>
-            <a href="#journey" className="hover:text-[#1d5452] cursor-pointer">Journey</a>
+            <a href="/" className="hover:text-[#1d5452] cursor-pointer">Home</a>
+            <a href="/#about" className="hover:text-[#1d5452] cursor-pointer">About</a>
+            <a href="/#skills" className="hover:text-[#1d5452] cursor-pointer">Skills</a>
+            <a href="/#services" className="hover:text-[#1d5452] cursor-pointer">Services</a>
+            <a href="/#journey" className="hover:text-[#1d5452] cursor-pointer">Journey</a>
+            <a href={RESUME_URL} target="_blank" rel="noopener" className="hover:text-[#1d5452] cursor-pointer">Resume</a>
           </div>
         </div>
 

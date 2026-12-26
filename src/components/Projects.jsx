@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   motion,
   animate,
@@ -13,89 +13,9 @@ import {
   FiSend,
 } from "react-icons/fi";
 
-import nurriddinImage from "../assets/images/projects/nurriddin.png";
-import saharaImage from "../assets/images/projects/sahara.png";
-import apexImage from "../assets/images/projects/apex.png"
-import wallsVerseImage from "../assets/images/projects/wallsverse.png";
-import aivoraSysImage from "../assets/images/projects/aivorasys.png";
-import hkImage from "../assets/images/projects/hk.png"
+import { projects, projectPath } from "../data/projects";
 
 const SPEED = 40; // pixels per second (kam = slow, zyada = fast)
-
-const projects = [
-  {
-    id: 1,
-    number: "01",
-    title: "Nurriddin Construction",
-    category: "Construction Website",
-    description:
-      "A professional digital presence showcasing construction services and completed projects.",
-    image: nurriddinImage,
-    link: "https://nurriddinrenovation.com/",
-    imageBg: "#eec248",
-    accent: "#eec248",
-  },
-    {
-    id: 2,
-    number: "02",
-    title: "Sahara Construction Ltd",
-    category: "Drywall & Construction Website",
-    description:
-      "A professional website for a licensed drywall contractor, presenting services and service areas across British Columbia.",
-    image: saharaImage,
-    link: "https://saharaconstructionltd.ca/", // confirm the final live domain
-    imageBg: "#f3e3c3", // pick a colour from the site's screenshot
-    accent: "#c9892b",
-  },
-  {
-    id: 3,
-    number: "03",
-    title: "Apex Installation Ltd",
-    category: "Insulation & Drywall Website",
-    description:
-      "A clean, trustworthy website for an insulation, drywall and taping company serving residential and commercial clients.",
-    image: apexImage,
-    link: "https://apexinstallationltd.com/", // replace with the real URL
-    imageBg: "#dbe7f5",
-    accent: "#1f5fbf",
-  },
-   {
-    id: 4,
-    number: "04",
-    title: "HK Architect",
-    category: "Architect and Interior Designer",
-    description:
-      "A modern, elegant website for an architecture and interior design studio, showcasing creative projects, innovative designs, and professional architectural solutions.",
-    image: hkImage,
-    link: "https://hkarchitectural.com/", // replace with the real URL
-    imageBg: "#dbe7f5",
-    accent: "#1f5fbf",
-  },
-  {
-    id: 5,
-    number: "05",
-    title: "Walls Verse",
-    category: "E-commerce Website",
-    description:
-      "A modern online storefront designed to present products through a smooth shopping experience.",
-    image: wallsVerseImage,
-    link: "https://wallsverse.com/",
-    imageBg: "#1d5452",
-    accent: "#1d5452",
-  },
-  {
-    id: 6,
-    number: "06",
-    title: "AivoraSys",
-    category: "Business Website",
-    description:
-      "A clean and modern website designed to present business services with clarity and confidence.",
-    image: aivoraSysImage,
-    link: "https://aivorasys.com/",
-    imageBg: "#b9ded5",
-    accent: "#f16540",
-  },
-];
 
 // value ko hamesha (-w, 0] range mein rakhta hai
 const wrap = (v, w) => (((v % w) - w) % w);
@@ -106,11 +26,9 @@ const ProjectCard = ({ project, hidden = false }) => (
     className="group w-[300px] flex-none overflow-hidden rounded-[23px] border border-[#1d5452]/[0.06] bg-white shadow-[0_8px_30px_rgba(24,50,45,0.06)] transition-shadow duration-500 hover:shadow-[0_20px_45px_rgba(24,50,45,0.13)] sm:w-[400px] md:w-[460px]"
   >
     <a
-      href={project.link}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={projectPath(project)}
       tabIndex={hidden ? -1 : 0}
-      aria-label={`Visit ${project.title} website`}
+      aria-label={`${project.title} case study`}
       className="block p-3 pb-0 sm:p-4 sm:pb-0"
     >
       <div
@@ -118,9 +36,11 @@ const ProjectCard = ({ project, hidden = false }) => (
         style={{ backgroundColor: project.imageBg }}
       >
         <img
-          src={project.image}
+          src={project.imageSmall}
+          srcSet={`${project.imageSmall} 640w, ${project.image} 1200w`}
+          sizes="(min-width: 768px) 430px, 280px"
           alt={`${project.title} website screenshot`}
-          loading="lazy"
+          fetchPriority="low"
           draggable={false}
           className="h-full w-full object-contain object-top p-2 transition-transform duration-700 group-hover:scale-[1.045] sm:p-3"
         />
@@ -154,7 +74,14 @@ const ProjectCard = ({ project, hidden = false }) => (
         {project.description}
       </p>
 
-      <div className="mt-5 border-t border-gray-100 pt-4">
+      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-gray-100 pt-4">
+        <a
+          href={projectPath(project)}
+          tabIndex={hidden ? -1 : 0}
+          className="font-['Inter'] text-sm font-bold text-[#1d5452] underline-offset-4 hover:underline"
+        >
+          Read Case Study
+        </a>
         <a
           href={project.link}
           target="_blank"
@@ -162,7 +89,7 @@ const ProjectCard = ({ project, hidden = false }) => (
           tabIndex={hidden ? -1 : 0}
           className="group/link inline-flex items-center gap-2 font-['Inter'] text-sm font-bold text-[#1d5452] transition-colors hover:text-[#f16540]"
         >
-          View Live Project
+          Live Website
           <FiArrowUpRight
             size={18}
             className="transition-transform duration-300 group-hover/link:-translate-y-1 group-hover/link:translate-x-1"
@@ -175,6 +102,10 @@ const ProjectCard = ({ project, hidden = false }) => (
 
 const Projects = () => {
   const shouldReduceMotion = useReducedMotion();
+
+  // The loop copies are added in the browser, so the static HTML lists each project once
+  const [showCopies, setShowCopies] = useState(false);
+  useEffect(() => setShowCopies(true), []);
 
   const x = useMotionValue(0);
   const setRef = useRef(null); // pehla card-set (width naapne ke liye)
@@ -217,7 +148,7 @@ const Projects = () => {
   };
 
   const reveal = {
-    hidden: { opacity: 0, y: 28 },
+    hidden: { opacity: 1, y: 28 },
     visible: {
       opacity: 1,
       y: 0,
@@ -256,8 +187,8 @@ const Projects = () => {
             <div className="mt-4 h-1 w-16 rounded-full bg-[#eec248]" />
 
             <p className="mt-5 max-w-xl font-['Inter'] text-sm leading-7 text-gray-600 sm:text-base">
-              A selection of websites and digital experiences built with
-              care, creativity and attention to detail.
+              Live websites for construction, architecture, retail and technology
+              businesses. Open a case study to see what each one includes.
             </p>
           </div>
 
@@ -290,6 +221,8 @@ const Projects = () => {
         aria-label="Project showcase"
         onMouseEnter={() => (pausedRef.current = true)}
         onMouseLeave={() => (pausedRef.current = false)}
+        onFocus={() => (pausedRef.current = true)}
+        onBlur={() => (pausedRef.current = false)}
       >
         {/* Edge fade */}
         <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-12 bg-gradient-to-r from-[#fffefa] to-transparent sm:w-24" />
@@ -299,21 +232,18 @@ const Projects = () => {
           {/* Set 1 (real) */}
           <div ref={setRef} className="flex gap-5 pr-5 sm:gap-6 sm:pr-6">
             {projects.map((project) => (
-              <ProjectCard key={`a-${project.id}`} project={project} />
+              <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
 
           {/* Set 2 & 3 (loop ke liye duplicates) */}
-          <div className="flex gap-5 pr-5 sm:gap-6 sm:pr-6" aria-hidden="true">
-            {projects.map((project) => (
-              <ProjectCard key={`b-${project.id}`} project={project} hidden />
-            ))}
-          </div>
-          <div className="flex gap-5 pr-5 sm:gap-6 sm:pr-6" aria-hidden="true">
-            {projects.map((project) => (
-              <ProjectCard key={`c-${project.id}`} project={project} hidden />
-            ))}
-          </div>
+          {showCopies && ["b", "c"].map((copy) => (
+            <div key={copy} className="flex gap-5 pr-5 sm:gap-6 sm:pr-6" aria-hidden="true">
+              {projects.map((project) => (
+                <ProjectCard key={`${copy}-${project.slug}`} project={project} hidden />
+              ))}
+            </div>
+          ))}
         </motion.div>
       </div>
 
@@ -363,7 +293,7 @@ const Projects = () => {
                 Have a project in mind?
               </h3>
               <p className="mt-1 font-['Inter'] text-sm leading-6 text-gray-600">
-                Let&apos;s bring your ideas to life.
+                Tell me what you need and I&apos;ll send you a quote.
               </p>
             </div>
           </div>

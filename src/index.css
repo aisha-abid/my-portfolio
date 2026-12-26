@@ -4,6 +4,10 @@
 html{
   scroll-behavior: smooth;
 }
+/* Keep headings clear of the sticky navbar when jumping to a section */
+section[id] {
+  scroll-margin-top: 64px;
+}
 h1, h2, h3 {
   font-family: "Poppins", sans-serif;
 }

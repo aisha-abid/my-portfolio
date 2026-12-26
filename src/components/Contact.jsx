@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import emailjs from "emailjs-com";
 
+import { INSTAGRAM_URL, LINKEDIN_URL, WHATSAPP_URL } from "../data/site";
+
 import {
   MdCheckCircle,
   MdErrorOutline,
@@ -26,11 +28,6 @@ const Contact = () => {
     phone: "",
     message: "",
   });
-
-  // Replace with your WhatsApp number.
-  // Include country code without + or spaces.
-  const whatsappNumber = "923248570291";
-  const whatsappMessage = "Hi! I'd like to discuss a project with you.";
 
   const emailJsConfig = {
     serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
@@ -60,6 +57,12 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Hidden field: people never see it, so a value means a bot filled the form
+    if (new FormData(e.currentTarget).get("company_website")) {
+      setStatus({ type: "success", message: "Your message has been sent successfully!" });
+      return;
+    }
+
     try {
       setIsSubmitting(true);
       setStatus({ type: "", message: "" });
@@ -67,7 +70,7 @@ const Contact = () => {
       await emailjs.send(
         emailJsConfig.serviceId,
         emailJsConfig.templateId,
-        formData,
+        { ...formData, phone: formData.phone || "Not provided" },
         emailJsConfig.publicKey
       );
 
@@ -86,7 +89,7 @@ const Contact = () => {
       setStatus({
         type: "error",
         message:
-          "Unable to send your message. Please try again.",
+          "Your message could not be sent. Please try again or message me on WhatsApp.",
       });
     } finally {
       setIsSubmitting(false);
@@ -96,19 +99,19 @@ const Contact = () => {
   const socialLinks = [
   {
     name: "WhatsApp",
-    href: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`,
+    href: WHATSAPP_URL,
     icon: FaWhatsapp,
     color: "bg-[#1d5452]",
   },
   {
     name: "Instagram",
-    href: "https://www.instagram.com/aisha.software.engineer/",
+    href: INSTAGRAM_URL,
     icon: FaInstagram,
     color: "bg-[#eec248]",
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/ayesha-naz",
+    href: LINKEDIN_URL,
     icon: FaLinkedin,
     color: "bg-[#f16540]",
   },
@@ -125,10 +128,10 @@ const Contact = () => {
           </h2>
 
           <p className="text-base leading-relaxed text-gray-700 sm:text-lg">
-            I'd love to collaborate on exciting ideas and
-            meaningful projects. Whether you want to build
-            something new or improve an existing product,
-            feel free to reach out!
+            Planning a new website or improving an existing one?
+            Send me a few details about your business and what
+            you need. I work remotely with clients in any
+            country.
           </p>
 
           {/* Social Links */}
@@ -161,8 +164,8 @@ const Contact = () => {
             <div
               className={`pointer-events-auto w-full max-w-sm rounded-2xl border px-4 py-3 shadow-lg transition-all duration-300 ${
                 status.message
-                  ? "translate-y-0 opacity-100"
-                  : "-translate-y-3 opacity-0"
+                  ? "translate-y-0 opacity-100 visible"
+                  : "-translate-y-3 opacity-0 invisible"
               } ${
                 status.type === "success"
                   ? "border-emerald-200 bg-emerald-50 text-emerald-800"
@@ -216,10 +219,16 @@ const Contact = () => {
             onSubmit={handleSubmit}
             className="relative space-y-4 rounded-2xl border-[3px] bg-white p-5 shadow-xl animate-borderRotate sm:p-6 md:space-y-5 md:p-8"
           >
+            {/* Spam trap, hidden from people and screen readers */}
+            <div className="hidden" aria-hidden="true">
+              <input type="text" name="company_website" tabIndex={-1} autoComplete="off" />
+            </div>
+
             {/* Name */}
             <input
               type="text"
               name="name"
+              aria-label="Your name"
               placeholder="Your Name"
               autoComplete="name"
               value={formData.name}
@@ -232,6 +241,7 @@ const Contact = () => {
             <input
               type="email"
               name="email"
+              aria-label="Your email"
               placeholder="Your Email"
               autoComplete="email"
               value={formData.email}
@@ -244,13 +254,13 @@ const Contact = () => {
             <input
               type="tel"
               name="phone"
-              placeholder="WhatsApp / Phone Number"
+              aria-label="WhatsApp or phone number (optional)"
+              placeholder="WhatsApp / Phone (optional)"
               autoComplete="tel"
               value={formData.phone}
               onChange={handleChange}
-              required
               maxLength={20}
-              pattern="[+]?[0-9() -]{7,20}"
+              pattern="[+]?[0-9\(\) \-]{7,20}"
               title="Please enter a valid phone number, including your country code."
               className="w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-[#1d5452] focus:ring-2 focus:ring-[#1d5452]/50 sm:p-3 sm:text-base"
             />
@@ -261,6 +271,7 @@ const Contact = () => {
               value={formData.message}
               onChange={handleChange}
               required
+              aria-label="About your project"
               placeholder="Tell me about your project..."
               rows={5}
               className="min-h-[120px] w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-[#f16540] focus:ring-2 focus:ring-[#f16540]/50 sm:min-h-[140px] sm:p-3 sm:text-base"

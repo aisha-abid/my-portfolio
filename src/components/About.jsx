@@ -6,11 +6,11 @@ const About = () => {
       id="about"
       className="px-6 py-30 bg-white text-[#0b2e41] flex flex-col items-center justify-center"
     >
-       <h1 className="text-4xl font-bold text-[#0b2e41] md:mb-10 md:text-5xl">
+       <h2 className="text-4xl font-bold mb-8 text-[#0b2e41] md:mb-10 md:text-5xl">
         About Me
-      </h1>
+      </h2>
      
-      <div className="grid md:grid-cols-3 gap-8">
+      <div className="grid w-full max-w-7xl md:grid-cols-3 gap-8">
   
   {/* Card 1 */}
   <div className="flex flex-col items-center p-6 rounded-xl shadow-md bg-white hover:shadow-xl transition-all">
@@ -18,7 +18,7 @@ const About = () => {
       <FaLaptopCode className="text-white" size={28} />
     </div>
     <p className="text-gray-700 text-center leading-relaxed">
-      I love crafting intuitive, clean, and meaningful digital experiences that feel smooth and engaging to use.
+      I'm the founder of Aestratech Solutions, building clean and engaging websites for businesses.
     </p>
   </div>
 
@@ -28,7 +28,7 @@ const About = () => {
       <FaUserGraduate className="text-white" size={28} />
     </div>
     <p className="text-gray-700 text-center leading-relaxed">
-      I completed my BS in IT where I discovered my passion for solving problems and creating smart solutions.
+      I completed my BS in IT, where I discovered my passion for solving problems with code.
     </p>
   </div>
 
@@ -38,7 +38,7 @@ const About = () => {
       <FaLightbulb className="text-white" size={28} />
     </div>
     <p className="text-gray-700 text-center leading-relaxed">
-      I believe in continuous learning, taking on challenges, and building an impactful career in tech.
+      I handle both design and development, from your first idea to the live website.
     </p>
   </div>
 </div>

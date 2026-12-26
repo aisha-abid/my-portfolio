@@ -5,12 +5,12 @@ import {
   FiArrowRight,
   FiStar,
 } from "react-icons/fi";
-import nurriddinImg from "../assets/images/clients/nurriddin.png";
-import saharaImg from "../assets/images/clients/sahara.jpeg";
-import apexImg from "../assets/images/clients/apex.png"
-import aivoraImg from "../assets/images/clients/aivora.PNG"
-import hkImg from "../assets/images/clients/hk.png"
-import wallsverseImg from "../assets/images/clients/wallsverse.jpeg"
+import nurriddinImg from "../assets/images/clients/nurriddin.webp";
+import saharaImg from "../assets/images/clients/sahara.webp";
+import apexImg from "../assets/images/clients/apex.webp"
+import aivoraImg from "../assets/images/clients/aivora.webp"
+import hkImg from "../assets/images/clients/hk.webp"
+import wallsverseImg from "../assets/images/clients/wallsverse.webp"
 
 /* Shows the photo if `image` exists, otherwise falls back to initials */
 const Avatar = ({ person, className }) => {
@@ -26,7 +26,7 @@ const Avatar = ({ person, className }) => {
         <img
           src={person.image}
           alt={person.name}
-          loading="lazy"
+          fetchPriority="low"
           onError={() => setFailed(true)}
           className="h-full w-full object-cover"
         />
@@ -60,7 +60,7 @@ const testimonials = [
     quote:"Great work done by Ayesha . Really good in communication. And the results she provides is way more than I expected."  },
   {
     id: 3,
-    name: "Sukhdeep jawandha",
+    name: "Sukhdeep Jawandha",
     role: "Apex Installation Ltd",
     initials: "SJ",
     avatar: "#eec248",
@@ -131,7 +131,7 @@ const Testimonials = () => {
       <div className="mx-auto max-w-7xl">
         {/* Section heading */}
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+          initial={reduceMotion ? false : { opacity: 1, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
@@ -143,14 +143,14 @@ const Testimonials = () => {
           </span>
 
           <h2 className="font-['Poppins'] text-3xl font-extrabold tracking-tight text-[#102b2b] sm:text-4xl md:text-5xl">
-            People Talk <span className="text-[#1d5452]">About Us</span>
+            What Clients <span className="text-[#1d5452]">Say</span>
           </h2>
 
           <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-[#eec248]" />
 
           <p className="mx-auto mt-5 max-w-xl font-['Inter'] text-sm leading-7 text-gray-600 sm:text-base">
-            Every project tells a story. Here&apos;s what clients have to
-            say about working with us and bringing their ideas to life.
+            Feedback from business owners I&apos;ve built websites for, on my own
+            and through my agency, Aestratech Solutions.
           </p>
         </motion.div>
 
@@ -164,7 +164,7 @@ const Testimonials = () => {
                 initial={false}
                 animate={{ opacity: 0.76, scale: 0.88, x: 0 }}
                 transition={{ duration: reduceMotion ? 0 : 0.45 }}
-                className="hidden w-[31%] flex-none rounded-[26px] border border-[#e8e6dd] bg-white/80 p-7 shadow-sm md:block"
+                className="hidden w-[27%] flex-none rounded-[26px] border border-[#e8e6dd] bg-white/80 p-7 shadow-sm lg:block"
               >
                 <div className="mb-6 flex justify-center">
                   <Avatar
@@ -203,7 +203,7 @@ const Testimonials = () => {
                       : { opacity: 0, y: -10, scale: 0.98 }
                   }
                   transition={{ duration: reduceMotion ? 0 : 0.35 }}
-                  className="relative z-10 w-full max-w-xl flex-none rounded-[28px] border border-white bg-white px-6 pb-8 pt-10 shadow-[0_18px_55px_rgba(29,84,82,0.09)] sm:px-10 sm:pb-10 sm:pt-12"
+                  className="relative z-10 w-full min-w-0 max-w-xl rounded-[28px] border border-white bg-white px-6 pb-8 pt-10 shadow-[0_18px_55px_rgba(29,84,82,0.09)] sm:px-10 sm:pb-10 sm:pt-12"
                 >
                   {/* Decorative quote */}
                   <span className="absolute right-6 top-4 font-serif text-6xl leading-none text-[#eec248]/50">
@@ -247,7 +247,7 @@ const Testimonials = () => {
                 initial={false}
                 animate={{ opacity: 0.76, scale: 0.88, x: 0 }}
                 transition={{ duration: reduceMotion ? 0 : 0.45 }}
-                className="hidden w-[31%] flex-none rounded-[26px] border border-[#e8e6dd] bg-white/80 p-7 shadow-sm md:block"
+                className="hidden w-[27%] flex-none rounded-[26px] border border-[#e8e6dd] bg-white/80 p-7 shadow-sm lg:block"
               >
                 <div className="mb-6 flex justify-center">
                   <Avatar
